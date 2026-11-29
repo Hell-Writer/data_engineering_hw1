@@ -141,8 +141,8 @@ docker compose ps
 
 ### Результат
 
-![Результат](<imgs\Screenshot 2026-11-29 220637.png>)
-![Результат](<imgs\Screenshot 2026-11-29 220616.png>)
+![Результат](<imgs/Screenshot 2026-11-29 220637.png>)
+![Результат](<imgs/Screenshot 2026-11-29 220616.png>)
 
 ### Что можно улучшить
 
