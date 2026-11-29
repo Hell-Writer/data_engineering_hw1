@@ -82,13 +82,13 @@ Cхема:
 }
 ```
 
-Ключи anime и characters не используем, так как они в API неполные.
+Ключи anime и characters не используем, так как они в API неполные
 
 ### Схема целевой таблицы
 
 Целевая БД — Postgres
 
-Назвал БД test в честь нашей продовой базы данных на работе, которой недавно исполнилось 5 лет. "There is nothing more permanent than temporary solutions".
+Назвал БД test в честь нашей продовой базы данных на работе, которой недавно исполнилось 5 лет. "There is nothing more permanent than temporary solutions"
 
 
 
@@ -108,20 +108,20 @@ Nekosia REST API -> Jupyter Notebook (Extract -> Transform -> Load) -> PostgreSQ
 
 1. Клонируем репозиторий:
 
-```powershell
+```
 git clone https://github.com/Hell-Writer/data_engineering_hw1.git
 cd data_engineering_hw1
 ```
 
 2. Создаём .env и заполняем параметры подключения:
 
-```powershell
+```
 Copy-Item .env.example .env
 ```
 
 3. Устанавливаем зависимости:
 
-```powershell
+```
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
@@ -130,37 +130,23 @@ python -m pip install jupyterlab ipykernel
 
 4. Поднимаем БД и дожидаемся статуса healthy:
 
-```powershell
+```
 docker compose up -d
 docker compose ps
 ```
 
-5. Запускаем Jupyter из папки notebooks, чтобы работал путь ../.env:
+5. В VS Code открываем корневую папку репозитория (У меня иначе юпитер не видел ядро из venv)
 
-```powershell
-cd notebooks
-python -m jupyter lab
-```
-
-Открываем etl.ipynb, выбираем ядро окружения venv и выполняем все ячейки сверху вниз.
-
-6. В другом терминале из корня проекта проверяем таблицы:
-
-```powershell
-$dbUser = (docker compose exec -T postgres printenv POSTGRES_USER).Trim()
-$dbName = (docker compose exec -T postgres printenv POSTGRES_DB).Trim()
-docker compose exec postgres psql -U $dbUser -d $dbName -c "SELECT COUNT(*) FROM anime_tags; SELECT COUNT(*) FROM anime_images; SELECT COUNT(*) FROM images_to_tags;"
-```
+6. Открываем etl.ipynb, выбираем ядро окружения venv и выполняем все ячейки сверху вниз.
 
 ### Результат
 
-![Результат](<imgs/Screenshot 2026-11-29 205100.png>)
+![Результат](<imgs\Screenshot 2026-11-29 220637.png>)
+![Результат](<imgs\Screenshot 2026-11-29 220616.png>)
 
 ### Что можно улучшить
 
-- В трансформациях обходить массив images целиком вместо подсчёта полей ответа.
-- Добавить таймаут запросов и паузу перед ретраем.
 - Проверять обязательные поля JSON и настройки .env.
-- Записывать изображения и связи с тэгами в одной транзакции.
-- Добавить проверку количества связей и отсутствия дублей.
+- Добавить больше логирования
+- Выбрать другой API, у которого будет пагинация и сортировка для идемпотентности
 
